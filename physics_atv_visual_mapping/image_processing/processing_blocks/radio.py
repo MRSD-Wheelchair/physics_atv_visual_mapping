@@ -72,7 +72,7 @@ class RadioBlock(ImageProcessingBlock):
         intrinsics[:, 1, 1] *= dy / iy
         intrinsics[:, 1, 2] *= dy / iy
 
-        import pdb; pdb.set_trace()
+        #import pdb; pdb.set_trace()
         return img_out, intrinsics
 
     @property

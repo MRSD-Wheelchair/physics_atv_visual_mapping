@@ -48,7 +48,7 @@ image_processing:
     #         fp: physics_atv_visual_mapping/pca/vitb_reg_64_gascola_veg.pt
 
     -
-        type: radio_lang
+        type: radio_lang # NOTE: this part should be radio instead of radio_lang
         args:
             image_insize: [848, 448]
             radio_type: c-radio_v3-b
@@ -69,7 +69,7 @@ localmapping:
         length: [100., 100., 20.]
         resolution: [0.4, 0.4, 0.1]
 
-    raytracer:
+    raytracer: # NOTE: should be fine
         type: frustum
         sensor:
             type: VLP32C-front
@@ -111,6 +111,7 @@ terrain_estimation:
                 kernel_radius: 2. #kernel radius in m
                 kernel_sharpness: 5. #sharpness of (Gaussian) kernel
 
+                # NOTE: should fix to wheelchair's params
                 # kernel_radius: 0.25 #kernel radius in m
                 # kernel_sharpness: 0.5 #sharpness of (Gaussian) kernel
 
@@ -120,6 +121,7 @@ terrain_estimation:
             input_layer: min_elevation_filtered
             mask_layer: min_elevation_filtered_mask
 
+            # NOTE: new stuff
             thresh: 0.05 #at least this frac of neighboring cells in the kernel must be observed
 
             kernel_params:
@@ -128,6 +130,7 @@ terrain_estimation:
                 kernel_radius: 5. #kernel radius in m
                 kernel_sharpness: 2. #sharpness of (Gaussian) kernel
 
+                # NOTE: wheelchair's params
                 # kernel_radius: 0.5 #kernel radius in m
                 # kernel_sharpness: 1.0 #sharpness of (Gaussian) kernel
 
@@ -148,6 +151,7 @@ terrain_estimation:
                 kernel_radius: 1. #kernel radius in m
                 kernel_sharpness: 2. #sharpness of (Gaussian) kernel
 
+                # NOTE: wheelchair's params
                 # kernel_radius: 0.5
                 # kernel_sharpness: 1.0
 
@@ -160,7 +164,7 @@ terrain_estimation:
             max_slope: 2.0
             kernel_type: scharr
 
-    - 
+    - # NOTE: not in old perception
         type: normals_sobel
         args:
             slope_x_layer: slope_x
